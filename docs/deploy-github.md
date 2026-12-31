@@ -45,7 +45,7 @@ git push -u origin main
 1. On a free GitHub plan the repository must be public.
 2. Open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`.
 
-The website opens at <https://final-innovation-ass.github.io/ASS-project/>. The `index.html` in the top folder sends visitors to the `preview` folder.
+The website opens at <https://final-innovation-ass.github.io/skincheck/>. The `index.html` in the top folder sends visitors to the `preview` folder.
 
 After changing the code, run `npm run build:preview` and push. GitHub updates the page by itself in a minute or two.
 
