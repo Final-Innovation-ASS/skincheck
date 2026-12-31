@@ -21,7 +21,7 @@ Use this list to check each decision. All of them can be changed back.
 | Becoming an admin, or no longer being one, signs that person out | The new role starts with a fresh, recorded sign-in |
 | 2,000 requests a minute per internet address instead of 300 | A classroom on one Wi-Fi shares an address. The limit for wrong passwords is unchanged |
 | Fixed: My Routine was too wide on phones | A calendar bug |
-| New guide `docs/deploy-github.md`, and a button on GitHub that publishes the preview | For GitHub now and AWS later |
+| New guide `docs/deploy-github.md`, and an `index.html` in the top folder | GitHub Pages opens the website instead of the README |
 
 ## Version 3
 

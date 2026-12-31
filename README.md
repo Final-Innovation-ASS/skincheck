@@ -13,6 +13,8 @@ University project. General information only, not medical advice.
 
 ## Quick look, no install
 
+**Try it online: <https://final-innovation-ass.github.io/ASS-project/>**
+
 Unzip the project, open the `preview` folder and double-click `index.html`. It has the same pages and the same rule engine, but it runs only in your browser, without a server or database. You can create accounts and sign in; they are saved in that browser only, so use a made-up email and password. **The preview is for a quick look. The real website is the one below.**
 
 After changing the code, run `npm run build:preview` to update it.

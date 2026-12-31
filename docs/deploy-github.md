@@ -40,10 +40,14 @@ git remote add origin https://github.com/YOUR-NAME/YOUR-REPO.git
 git push -u origin main
 ```
 
-## 2. Optional: show the preview on GitHub Pages
+## 2. Show the website on GitHub Pages
 
-1. In the repository open **Settings > Pages** and set the source to **GitHub Actions**. On a free GitHub plan the repository must be public.
-2. Open **Actions > Publish preview > Run workflow**.
+1. On a free GitHub plan the repository must be public.
+2. Open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`.
+
+The website opens at <https://final-innovation-ass.github.io/ASS-project/>. The `index.html` in the top folder sends visitors to the `preview` folder.
+
+After changing the code, run `npm run build:preview` and push. GitHub updates the page by itself in a minute or two.
 
 The page is public. Accounts made there stay in each visitor's own browser, so the admin page does not show other people's accounts. Your teacher's requirements (database, server, hashing) are only in the real website.
 
