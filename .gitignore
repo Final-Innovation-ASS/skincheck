@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# Secrets: never commit these. Only .env.example (no real values) belongs on GitHub.
+.env
+.env.*
+!.env.example
+client_secret*.json
+*.pem
+*.key

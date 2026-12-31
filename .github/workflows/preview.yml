@@ -1,0 +1,21 @@
+# Puts the preview folder on GitHub Pages. It runs only when you start it by hand:
+# Actions > Publish preview > Run workflow. See docs/deploy-github.md.
+name: Publish preview
+on: workflow_dispatch
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: preview
+      - id: pages
+        uses: actions/deploy-pages@v4
