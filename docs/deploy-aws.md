@@ -12,7 +12,7 @@ These steps have not been run on a real AWS account yet, so try them a few days 
 
 ## 1. Create the server
 
-1. At the top right, choose the Region **Asia Pacific (Singapore)**. Then open EC2 and choose **Launch instance**.
+1. At the top right, choose your Region. Free plan accounts may be limited to one Region (ours is **Asia Pacific (Mumbai)**, `ap-south-1`), so keep the one you are given. Then open EC2 and choose **Launch instance**.
 2. Name: `skincheck`. Image: **Ubuntu Server 24.04 LTS, 64-bit (x86)**. Size: **t3.small**, marked *Free tier eligible*.
 3. Key pair: create a new one and keep the downloaded file private. Never put it on GitHub.
 4. Network settings: allow **SSH** from *My IP* and **HTTP** from the internet. Do not open 5432.
@@ -36,7 +36,7 @@ sudo tail -n 40 /var/log/cloud-init-output.log
 
 In EC2 select the server, then **Connect**, **EC2 Instance Connect**, user name `ubuntu`. A terminal opens in the browser.
 
-If it cannot connect, edit the SSH (22) rule in the security group: set the source to the prefix list `com.amazonaws.ap-southeast-1.ec2-instance-connect`.
+If it cannot connect, edit the SSH (22) rule in the security group: set the source to the prefix list `com.amazonaws.ap-south-1.ec2-instance-connect` (`ap-south-1` is Mumbai).
 
 ## 3. Add HTTPS with CloudFront
 
