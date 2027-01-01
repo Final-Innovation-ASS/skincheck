@@ -12,43 +12,39 @@ These steps have not been run on a real AWS account yet, so try them a few days 
 
 ## 1. Create the server
 
-1. In EC2, launch **Ubuntu 24.04**, size **t3.small** (building on t3.micro can run out of memory).
-2. In the security group allow **SSH (22)** from *My IP* and **HTTP (80)** from anywhere for now. Do not open 5432.
-3. Give the server an **Elastic IP**, so its address stays the same after a restart.
-
-## 2. Install and start
-
-Connect with SSH, then:
-
-```bash
-curl -fsSL https://get.docker.com | sudo sh
-```
+1. At the top right, choose the Region **Asia Pacific (Singapore)**. Then open EC2 and choose **Launch instance**.
+2. Name: `skincheck`. Image: **Ubuntu Server 24.04 LTS, 64-bit (x86)**. Size: **t3.small**, marked *Free tier eligible*.
+3. Key pair: create a new one and keep the downloaded file private. Never put it on GitHub.
+4. Network settings: allow **SSH** from *My IP* and **HTTP** from the internet. Do not open 5432.
+5. Storage: **16 GiB gp3**.
+6. Advanced details, **User data** (the last box): paste this. The server then installs SkinCheck by itself.
 
 ```bash
-git clone https://github.com/YOUR-NAME/YOUR-REPO.git skincheck && cd skincheck
+#!/bin/bash
+curl -fsSL https://raw.githubusercontent.com/Final-Innovation-ASS/skincheck/main/scripts/aws-setup.sh | bash
 ```
 
-For a private repository, GitHub asks for your username and a [personal access token](https://github.com/settings/tokens) instead of your password.
+7. Launch it. Then under **Elastic IPs**, allocate an address and associate it with this server, so the address stays the same after a restart.
+
+Wait about 10 minutes and open `http://YOUR-ELASTIC-IP`. The website should appear. If it does not, connect to the server and read the log:
 
 ```bash
-cp .env.example .env && chmod 600 .env && nano .env
+sudo tail -n 40 /var/log/cloud-init-output.log
 ```
 
-In `.env`, set a new `POSTGRES_PASSWORD` (letters and numbers). You will set `PUBLIC_URL` in step 4. Then start:
+## 2. Connect to the server
 
-```bash
-sudo docker compose up -d --build
-```
+In EC2 select the server, then **Connect**, **EC2 Instance Connect**, user name `ubuntu`. A terminal opens in the browser.
 
-Open `http://YOUR-ELASTIC-IP`. The website should appear.
+If it cannot connect, edit the SSH (22) rule in the security group: set the source to the prefix list `com.amazonaws.ap-southeast-1.ec2-instance-connect`.
 
 ## 3. Add HTTPS with CloudFront
 
-Create a CloudFront distribution:
+Create a CloudFront distribution. If you are asked for a plan, choose **Pay as you go**.
 
 | Setting | Value |
 |---|---|
-| Origin domain | The EC2 **Public IPv4 DNS** name (`ec2-….amazonaws.com`), not the IP |
+| Origin domain | The EC2 **Public IPv4 DNS** name (`ec2-….amazonaws.com`), not the IP. Copy it after step 1.7, because the Elastic IP changes it |
 | Origin protocol | HTTP only |
 | Viewer protocol policy | Redirect HTTP to HTTPS |
 | Allowed methods | GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE |
@@ -57,30 +53,38 @@ Create a CloudFront distribution:
 
 The last two matter: with caching on, one user could receive another user's page.
 
-## 4. Connect everything
+## 4. Turn on Google sign-in
 
-1. In `.env` on the server set `PUBLIC_URL=https://YOUR-ID.cloudfront.net` and `TRUST_PROXY=1`.
-2. In the Google Cloud Console add this redirect URI: `https://YOUR-ID.cloudfront.net/api/auth/google/callback`
-3. Put `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `ADMIN_EMAILS` in `.env`.
-4. Restart:
+1. In the [Google Cloud Console](https://console.cloud.google.com/apis/credentials), create a project, set up the consent screen (**External**) and create an **OAuth client ID** of type **Web application**.
+2. Add this authorized redirect URI: `https://YOUR-ID.cloudfront.net/api/auth/google/callback`
+3. On the server, run this and answer the questions. The secret stays hidden while you paste it.
 
 ```bash
-sudo docker compose up -d --build
+sudo /opt/skincheck/scripts/aws-connect.sh
 ```
 
-5. In the security group, change the HTTP (80) source from *anywhere* to the managed prefix list `com.amazonaws.global.cloudfront.origin-facing`. Now visitors can only enter through HTTPS.
+4. In Google, open **Audience** and choose **Publish app**, so that everyone can sign in and not only test users.
+5. In the security group, change the HTTP (80) source from *anywhere* to the prefix list `com.amazonaws.global.cloudfront.origin-facing`. Now visitors can only enter through HTTPS.
 
 From now on use only the CloudFront address. Sign-in does not work through the plain IP, because the session cookie is HTTPS-only.
 
+## Update the website
+
+After new code is on GitHub, run this on the server. It keeps your accounts and settings.
+
+```bash
+sudo /opt/skincheck/scripts/aws-setup.sh
+```
+
 ## Plain HTTP
 
-This is possible, and it is enough while Google sign-in is on hold. Do steps 1 and 2 only, set `PUBLIC_URL=http://YOUR-ELASTIC-IP` in `.env`, and start the website again. Everything works except Google sign-in.
+This is possible, and it is enough while Google sign-in is on hold. Do step 1 only. Everything works except Google sign-in.
 
 Passwords are **not encrypted on the way** over HTTP, so use only made-up accounts. You can add steps 3 and 4 later without changing the code.
 
 ## Create your own admin account
 
-On a public website the demo admin can only change demo accounts. To manage everything, create a normal account on the website, then run this on the server with its email:
+On a public website the demo admin can only change demo accounts. To manage everything, create a normal account on the website, then run this on the server (`cd /opt/skincheck` first) with its email:
 
 ```bash
 sudo docker compose exec app node server/src/make-admin.js alice@example.com
