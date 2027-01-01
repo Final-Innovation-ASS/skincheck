@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { useLoad } from '../api.js';
 import { PageHead } from '../components/ui.jsx';
 
@@ -12,7 +13,7 @@ export default function About() {
   const library = useLoad('/ingredients');
   return (
     <div className="narrow prose">
-      <PageHead title="Safety, sources & privacy" />
+      <PageHead title="Safety & sources" />
       <h2>What SkinCheck can and cannot tell you</h2>
       <ul>
         <li>It gives general information. It does not diagnose skin conditions.</li>
@@ -25,15 +26,7 @@ export default function About() {
       <p>SkinCheck uses written rules, not AI. We match each name on your list with our database{library.data && ` of ${library.data.ingredients.length} ingredients`}, then apply rules such as “the same exfoliating acid in two products”. Each rule links to its source. When we do not recognise a name, we say so.</p>
       <ul>{SOURCES.map(([name, url, use]) => <li key={url}><a href={url} target="_blank" rel="noreferrer">{name}</a>: {use.toLowerCase()}</li>)}</ul>
       <h2>Your data</h2>
-      <ul>
-        <li>We store your name, email, skin profile, products, routine, reports and diary so the website can work.</li>
-        <li>If you use Google, we receive your name, email and picture. We never see your Google password.</li>
-        <li>If you use a password, we store only a one-way hash of it.</li>
-        <li>We use one cookie, to keep you signed in. There is no advertising or tracking.</li>
-        <li>Admins can see account details and how many products you saved, but not your skin profile or diary.</li>
-        <li>We record when admins sign in and out, and keep that for 90 days. We do not keep this history for other users.</li>
-        <li>You can delete your account and all its data at any time on the Account page.</li>
-      </ul>
+      <p>Read our <Link to="/privacy">privacy policy</Link> to see what we store, why, and how to delete it.</p>
     </div>
   );
 }

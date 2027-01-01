@@ -2,6 +2,15 @@
 
 Use this list to check each decision. All of them can be changed back.
 
+## Version 5
+
+| Change | Why | How to check |
+|---|---|---|
+| New Privacy policy page (`/privacy`), linked at the bottom of every page | Google needs one before everyone can use Google sign-in | Open the link at the bottom |
+| The bottom link is now "Safety & sources" and "Privacy policy" | One page became two | Same place |
+| New command `scripts/aws-demo.sh off` (or `on`) | Normal visitors should not see the demo bar | Run it on the server, then refresh the website |
+| New scripts `aws-setup.sh` and `aws-connect.sh` | Install the website and save the Google keys without editing files | See `docs/deploy-aws.md` |
+
 ## Version 4
 
 ### You asked for

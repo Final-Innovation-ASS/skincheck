@@ -40,9 +40,9 @@ function DemoBar() {
 
 // Where a signed-in person is allowed to be. Admins only have the dashboard,
 // and members start with their skin profile because every result depends on it.
-const ALWAYS_OPEN = ['/about', '/account', '/premium', '/profile/edit'];
+const ALWAYS_OPEN = ['/about', '/privacy', '/account', '/premium', '/profile/edit'];
 function redirectFor(user, pathname) {
-  if (user?.role === 'admin') return ['/admin', '/about'].includes(pathname) ? null : '/admin';
+  if (user?.role === 'admin') return ['/admin', '/about', '/privacy'].includes(pathname) ? null : '/admin';
   if (user && !user.has_profile && !ALWAYS_OPEN.includes(pathname)) return '/profile/edit';
   return null;
 }
@@ -96,7 +96,7 @@ export default function Layout() {
       <footer className="site-foot">
         <div className="wrap">
           <p><strong>SkinCheck gives general information, not a medical diagnosis.</strong> Results depend on the ingredient list you enter. We cannot see the strength of each ingredient. If your skin reacts badly, stop and see a dermatologist.</p>
-          <Link to="/about">Safety, sources &amp; privacy</Link>
+          <p><Link to="/about">Safety &amp; sources</Link> · <Link to="/privacy">Privacy policy</Link></p>
         </div>
       </footer>
     </>

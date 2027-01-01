@@ -36,7 +36,7 @@ If a secret ever reaches GitHub, deleting the file is not enough because the his
 
 ## Known limits
 
-- **Demo mode lets anyone become admin.** That admin sees only demo accounts, but can change the real ingredient database and rules. Set `DEMO_MODE=false` after the presentation.
+- **Demo mode lets anyone become admin.** That admin sees only demo accounts, but can change the real ingredient database and rules. Turn it off for real visitors with `scripts/aws-demo.sh off`.
 - Email addresses are not verified for password accounts. Google accounts are verified by Google.
 - There is no "forgot password" email. Users can sign in with Google using the same email address instead.
 - On plain HTTP, passwords and cookies travel unencrypted. Use the HTTPS address from the AWS guide.

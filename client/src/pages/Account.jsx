@@ -30,7 +30,7 @@ export default function Account() {
       <section className="card">
         <h2>Delete account</h2>
         {user.is_demo ? <p>This is a shared demo account, so it cannot be deleted. Use “Reset demo data” at the top to start again.</p>
-          : <><p>Deletes everything we store about you, right away. <Link to="/about">Read how we use your data</Link>.</p><button className="btn danger" disabled={busy} onClick={remove}>Delete my account</button></>}
+          : <><p>Deletes everything we store about you, right away. <Link to="/privacy">Read how we use your data</Link>.</p><button className="btn danger" disabled={busy} onClick={remove}>Delete my account</button></>}
       </section>
     </div>
   );

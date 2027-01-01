@@ -18,6 +18,7 @@ import Premium from './pages/Premium.jsx';
 import Account from './pages/Account.jsx';
 import Admin from './pages/Admin.jsx';
 import About from './pages/About.jsx';
+import Privacy from './pages/Privacy.jsx';
 
 // This only decides what to show. The server checks every request again.
 function Private({ what, admin, children }) {
@@ -40,6 +41,7 @@ export default function App() {
             <Route path="ingredients" element={<Ingredients />} />
             <Route path="premium" element={<Premium />} />
             <Route path="about" element={<About />} />
+            <Route path="privacy" element={<Privacy />} />
             <Route path="profile" element={<Private what="Your skin guide is saved to your account."><Results /></Private>} />
             <Route path="profile/edit" element={<Private what="Your skin profile is saved to your account."><Profile /></Private>} />
             <Route path="results" element={<Navigate to="/profile" replace />} />

@@ -69,7 +69,7 @@ export default function SignIn() {
         <button className="btn primary" disabled={busy}>{busy ? 'One moment…' : register ? 'Create my account' : 'Sign in to my account'}</button>
       </form>
       {googleEnabled && <><div className="or"><span>or</span></div><a className="btn google" href="/api/auth/google"><GoogleLogo /> Continue with Google</a></>}
-      {register && <p className="muted small">We store your skin profile to give you results. <Link to="/about">How we use your data</Link>.</p>}
+      {register && <p className="muted small">We store your skin profile to give you results. <Link to="/privacy">How we use your data</Link>.</p>}
       {register && demoAdminLimited && <p className="muted small">This is a demo website: anyone can open the admin page and see your name and part of your email.</p>}
     </section>
   );

@@ -63,7 +63,7 @@ The last two matter: with caching on, one user could receive another user's page
 sudo /opt/skincheck/scripts/aws-connect.sh
 ```
 
-4. In Google, open **Audience** and choose **Publish app**, so that everyone can sign in and not only test users.
+4. In Google, open **Branding** and fill in the home page (`https://YOUR-ID.cloudfront.net`) and privacy policy (`https://YOUR-ID.cloudfront.net/privacy`). Then open **Audience** and choose **Publish app**, so that everyone can sign in and not only test users.
 5. In the security group, change the HTTP (80) source from *anywhere* to the prefix list `com.amazonaws.global.cloudfront.origin-facing`. Now visitors can only enter through HTTPS.
 
 From now on use only the CloudFront address. Sign-in does not work through the plain IP, because the session cookie is HTTPS-only.
@@ -92,9 +92,13 @@ sudo docker compose exec app node server/src/make-admin.js alice@example.com
 
 Sign in again and you will see the admin dashboard.
 
-## After your presentation
+## The demo bar
 
-Set `DEMO_MODE=false` in `.env` and start again. This removes the role switcher. Create your own admin account first.
+The "Demo: view as" bar is on after a new installation, and every visitor sees it. Turn it off for real visitors. This also closes the demo accounts. Use `on` to bring it back.
+
+```bash
+sudo /opt/skincheck/scripts/aws-demo.sh off
+```
 
 ## Optional: Amazon RDS
 
